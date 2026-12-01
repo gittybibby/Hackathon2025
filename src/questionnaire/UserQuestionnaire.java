@@ -8,9 +8,14 @@ import java.util.Map;
 import java.util.HashMap;
 
 public class UserQuestionnaire {
-    // Change from main method to a utility method that returns data
-    public static Map<String, Object> collectUserData() {
-        Scanner scanner = new Scanner(System.in);
+    /**
+     * Runs the interactive questionnaire and returns the answers in the format
+     * expected by UserManager.registerUser.
+     *
+     * @param scanner the shared Scanner reading System.in (re-using one Scanner
+     *                avoids two Scanners competing for the same input stream)
+     */
+    public static Map<String, Object> collectUserData(Scanner scanner) {
         UserProfile user = new UserProfile();
 
         System.out.println("📝 Welcome to the LinkUp Questionnaire 📝");
@@ -53,16 +58,14 @@ public class UserQuestionnaire {
         userData.put("location", user.location);
         userData.put("interests", interestsList);
         userData.put("background", user.background);
-
-        // Don't close the scanner here if it's used elsewhere
-        // scanner.close();
+        userData.put("role", user.role);
 
         return userData;
     }
 
-    // You can keep the original main method for testing
+    // Standalone entry point for testing the questionnaire on its own
     public static void main(String[] args) {
-        Map<String, Object> userData = collectUserData();
+        Map<String, Object> userData = collectUserData(new Scanner(System.in));
         System.out.println("Data ready for registration: " + userData);
     }
 }

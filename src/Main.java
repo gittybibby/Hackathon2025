@@ -38,7 +38,7 @@ public class Main {
             User currentUser = null;
 
             while (true) {
-                System.out.println("\n===== SKILL SWAP PLATFORM =====");
+                System.out.println("\n===== LINKUP =====");
                 if (currentUser == null) {
                     // User not logged in
                     System.out.println("1. Take the questionnaire to register");
@@ -54,7 +54,7 @@ public class Main {
                     switch (choice) {
                         case 1:
                             // Use questionnaire for registration
-                            Map<String, Object> userData = UserQuestionnaire.collectUserData();
+                            Map<String, Object> userData = UserQuestionnaire.collectUserData(scanner);
                             String role = userData.containsKey("role") ?
                                     userData.get("role").toString().toLowerCase() : "mentee";
 
@@ -99,7 +99,7 @@ public class Main {
                             System.out.println("Running matching algorithm...");
                             List<Group> formedGroups = matchingAlgorithm.formGroups();
                             System.out.println("Created " + formedGroups.size() + " groups");
-                            displayAllGroups(groupManager);
+                            displayAllGroups(groupManager, userManager);
                             break;
 
                         case 5:
@@ -175,7 +175,7 @@ public class Main {
     }
 
     // For displaying all groups
-    private static void displayAllGroups(GroupManager groupManager) {
+    private static void displayAllGroups(GroupManager groupManager, UserManager userManager) {
         List<Group> allGroups = groupManager.getAllGroups();
         System.out.println("\n===== ALL GROUPS =====");
 
@@ -183,19 +183,25 @@ public class Main {
             System.out.println("No groups have been formed yet");
         } else {
             for (Group group : allGroups) {
-                System.out.println("\nGroup: " + group.getName() + " (ID: " + group.getId() + ")");
-                System.out.println("Mentor ID: " + group.getMentorId());
+                System.out.println("\nGroup: " + group.getName());
+                System.out.println("Mentor: " + nameOf(userManager, group.getMentorId()));
 
                 List<String> memberIds = group.getMembersIds();
                 if (memberIds.isEmpty()) {
                     System.out.println("No mentees in this group");
                 } else {
-                    System.out.println("Mentee IDs:");
+                    System.out.println("Mentees:");
                     for (String menteeId : memberIds) {
-                        System.out.println("- " + menteeId);
+                        System.out.println("- " + nameOf(userManager, menteeId));
                     }
                 }
             }
         }
+    }
+
+    // Look up a user's display name, falling back to the ID if not found
+    private static String nameOf(UserManager userManager, String userId) {
+        User user = userManager.getUserById(userId);
+        return user != null ? user.getName() : userId;
     }
 }

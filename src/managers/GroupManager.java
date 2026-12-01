@@ -25,7 +25,7 @@ import java.util.List;
     }
 
     public Group createGroup(String mentorId) {
-        return createGroup(mentorId, "Skill Swap Group");
+        return createGroup(mentorId, "LinkUp Group");
     }
 
     public Group getGroupById(String groupId) {

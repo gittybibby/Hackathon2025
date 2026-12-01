@@ -23,7 +23,7 @@ public class Group {
 
     // Overloaded constructor with default name
     public Group(String mentorId) {
-        this(mentorId, "Skill Swap Group");
+        this(mentorId, "LinkUp Group");
     }
 
     // Getters and setters
